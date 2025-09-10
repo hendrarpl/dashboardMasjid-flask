@@ -1,0 +1,201 @@
+{% include 'base.html' %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <svg class="login-icon" viewBox="0 0 24 24">
+                <path fill="#5d5dff" d="M12,3L2,12H5V20H19V12H22L12,3M12,7.7C14.1,7.7 15.8,9.4 15.8,11.5C15.8,13.6 14.1,15.3 12,15.3C9.9,15.3 8.2,13.6 8.2,11.5C8.2,9.4 9.9,7.7 12,7.7M12,10C11.45,10 11,10.45 11,11C11,11.55 11.45,12 12,12C12.55,12 13,11.55 13,11C13,10.45 12.55,10 12,10Z"/>
+            </svg>
+            <h2 class="login-title">Masuk Dashboard</h2>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:8px">
+                        <path fill="#ff9800" d="M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z"/>
+                    </svg>
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" class="login-form">
+            <div class="form-group">
+                <label for="username">
+                    <svg viewBox="0 0 24 24" width="20" height="20" style="margin-right:8px">
+                        <path fill="#777" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+                    </svg>
+                    Username
+                </label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">
+                    <svg viewBox="0 0 24 24" width="20" height="20" style="margin-right:8px">
+                        <path fill="#777" d="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/>
+                    </svg>
+                    Password
+                </label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="login-button">
+                <svg viewBox="0 0 24 24" width="20" height="20" style="margin-right:8px">
+                    <path fill="white" d="M10,17V14H3V10H10V7L15,12L10,17M10,2H19A2,2 0 0,1 21,4V20A2,2 0 0,1 19,22H10A2,2 0 0,1 8,20V18H10V20H19V4H10V6H8V4A2,2 0 0,1 10,2Z"/>
+                </svg>
+                Masuk
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f7ff 0%, #f0f2ff 100%);
+    }
+    
+    .login-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(93, 93, 255, 0.1);
+        width: 100%;
+        max-width: 400px;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    .login-card:hover {
+        box-shadow: 0 12px 40px rgba(93, 93, 255, 0.15);
+        transform: translateY(-2px);
+    }
+    
+    .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .login-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 1rem;
+    }
+    
+    .login-title {
+        color: #5d5dff;
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        color: #555;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+    
+    .form-group input {
+        width: 100%;
+        padding: 0.9rem 1rem 0.9rem 2.5rem;
+        border: 1px solid #e0e0ff;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        background-color: #f9f9ff;
+        background-repeat: no-repeat;
+        background-position: 12px center;
+    }
+    
+    .form-group input:focus {
+        border-color: #5d5dff;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(93, 93, 255, 0.1);
+        background-color: white;
+    }
+    
+    .login-button {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #5d5dff 0%, #4a4aff 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+    
+    .login-button:hover {
+        background: linear-gradient(135deg, #4a4aff 0%, #3a3aff 100%);
+        box-shadow: 0 4px 12px rgba(93, 93, 255, 0.25);
+    }
+    
+    .flash-message {
+        padding: 0.9rem;
+        margin-bottom: 1.5rem;
+        background-color: #fff8e6;
+        color: #8a6d3b;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        font-size: 0.9rem;
+        border-left: 4px solid #ff9800;
+    }
+    
+    @media (max-width: 480px) {
+        .login-card {
+            padding: 2rem 1.5rem;
+        }
+        
+        .login-icon {
+            width: 56px;
+            height: 56px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Fokus otomatis ke input username
+        const usernameInput = document.getElementById('username');
+        if (usernameInput) {
+            setTimeout(() => usernameInput.focus(), 100);
+        }
+        
+        // Animasi submit button
+        const form = document.querySelector('.login-form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const button = this.querySelector('button[type="submit"]');
+                if (button) {
+                    button.innerHTML = `
+                        <svg viewBox="0 0 24 24" width="20" height="20" style="margin-right:8px" class="spin">
+                            <path fill="white" d="M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z"/>
+                        </svg>
+                        Memproses...
+                    `;
+                    button.disabled = true;
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

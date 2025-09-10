@@ -1,0 +1,223 @@
+{% include 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h5 class="dashboard-title">Daftar Transaksi</h5>
+        <a href="{{ url_for('add_transaction') }}" class="add-button">
+            <svg viewBox="0 0 20 20" width="18" height="10">
+                <path fill="white" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/>
+            </svg>
+            Tambah transaksi
+        </a>
+    </div>
+    <text>Kamu login sebagai <span style="font-weight: bold">{{ session.get('username', 'Pengguna') }}</span></text>
+<h2>Saldo KAS saat ini: Rp. {{ '{:,.0f}'.format(totalkas).replace(',', '.') }}</h2>
+
+    <div class="table-responsive">
+        <table class="elegant-table">
+            <thead>
+                <tr>
+                    <th>Jenis Transaksi</th>
+                    <th>Nilai</th>
+                    <th>Input Oleh</th>
+                    <th>Keterangan</th>
+                    <th>Waktu</th>
+                    <th class="action-column">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td style="color: {% if item[1] == 'MASUK' %}green{% else %}red{% endif %};">{{ item[1] }}</td>
+                    <td>Rp. {{ '{:,.0f}'.format(item[2]).replace(',', '.') }}</td>
+                    <td>{{ item[3] }}</td>
+                    <td>{{ item[4] }}</td>
+                    <td>{{ item[5] }}</td>
+                    <td class="action-buttons">
+                        <a href="{{ url_for('edit_transaction', id=item[0]) }}" class="edit-button" title="Edit">
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="#5a6cff" d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/>
+                            </svg>
+                        </a>
+                        <a href="{{ url_for('delete_transaction', id=item[0]) }}" class="delete-button" title="Hapus" >
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="#ff6b6b" d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/>
+                            </svg>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        padding: 1.5rem 1rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-title {
+        color: #5a6cff;
+        font-size: 1.8rem;
+        font-weight: 500;
+        
+    }
+
+    .add-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.2rem;
+        background: linear-gradient(135deg, #5a6cff 0%, #3a4bff 100%);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(90, 108, 255, 0.2);
+    }
+
+    .add-button:hover {
+        background: linear-gradient(135deg, #4a5cff 0%, #2a3bff 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(90, 108, 255, 0.3);
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        margin-top: 1rem;
+    }
+
+    .elegant-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1000px;
+    }
+
+    .elegant-table thead {
+        background-color: #f8f9ff;
+    }
+
+    .elegant-table th {
+        padding: 1.2rem 1.5rem;
+        text-align: left;
+        color: #5a6cff;
+        font-weight: 600;
+        border-bottom: 2px solid #e0e5ff;
+    }
+
+    .elegant-table td {
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid #f0f2ff;
+    }
+
+    .elegant-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .elegant-table tr:hover {
+        background-color: #fafbff;
+    }
+
+    .action-column {
+        width: 120px;
+        text-align: center;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .edit-button, .delete-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .edit-button {
+        background-color: #e0e5ff;
+    }
+
+    .edit-button:hover {
+        background-color: #d0d8ff;
+        transform: scale(1.05);
+    }
+
+    .delete-button {
+        background-color: #ffebee;
+    }
+
+    .delete-button:hover {
+        background-color: #ffddde;
+        transform: scale(1.05);
+    }
+
+    @media (max-width: 1200px) {
+        .dashboard-container {
+            padding: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .dashboard-title {
+            font-size: 1.5rem;
+        }
+        
+        .add-button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Smooth hover effect for table rows
+        const rows = document.querySelectorAll('.elegant-table tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.2s ease';
+            });
+        });
+        
+        // Confirm delete action
+        const deleteButtons = document.querySelectorAll('.delete-button');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!confirm('Apakah Anda yakin ingin menghapus barang ini?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
