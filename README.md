@@ -1,0 +1,2 @@
+- Microdot di pasang di dalam esp32, disarankan upload menggunakan editor Thonny
+- Flask dipasang pada server lokal disarankan menggunakan Pycharm
